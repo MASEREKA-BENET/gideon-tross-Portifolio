@@ -20,7 +20,6 @@ export const profile = {
   education: "Bachelor of Science in Computer Science with Education.",
   tagline: "Building practical digital experiences through creativity, technology, and continuous learning.",
   highlights: [
-    "Software Engineering Student",
     "Frontend Development",
     "Web Application Development",
     "Microsoft Excel & Dashboard Development",
