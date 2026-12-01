@@ -1,6 +1,6 @@
-# Muhindo Gideon — Portfolio
+# Gideon Tross — Portfolio
 
-Responsive Next.js portfolio for Muhindo Gideon. Built with the App Router, TypeScript, Tailwind CSS, and Lucide React.
+Responsive Next.js portfolio for Gideon Tross. Built with the App Router, TypeScript, Tailwind CSS, and Lucide React.
 
 ## Run locally
 

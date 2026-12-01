@@ -1,6 +1,6 @@
 export const profile = {
-  name: "Muhindo Gideon",
-  brand: "MG.",
+  name: "Gideon Tross",
+  brand: "GT.",
   title: "Frontend Developer",
   location: "Kasese, Uganda",
   whatsapp: "0792349382",
@@ -13,7 +13,7 @@ export const profile = {
   intro:
     "Proficient Software Developer who enjoys transforming ideas into practical digital solutions. I build user-focused web applications and explore technology-driven solutions.",
   about: [
-    "I Muhindo Gideon with a strong interest in frontend development and building practical software solutions.",
+    "I, Gideon Tross, have a strong interest in frontend development and building practical software solutions.",
     "I enjoy working on projects that solve real-world problems, from web applications and management systems to data dashboards and technology-driven concepts.",
     "I value teamwork, creativity, continuous learning, and using technology to make everyday processes more efficient.",
   ],
@@ -27,7 +27,7 @@ export const profile = {
   ],
   projectIntro:
     "A collection of academic, collaborative, and independent projects demonstrating development experience, technical interests, and problem-solving.",
-  footer: "© 2026 Muhindo Gideon. All rights reserved.",
+  footer: "© 2026 Gideon Tross. All rights reserved.",
 } as const;
 
 export const navigation = [

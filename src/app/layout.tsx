@@ -3,15 +3,15 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Muhindo Gideon | Frontend Developer",
-  description: "Portfolio of Muhindo Gideon, a Frontend Developer and Computer Science with Education student based in Kasese, Uganda.",
+  title: "Gideon Tross | Frontend Developer",
+  description: "Portfolio of Gideon Tross, a Frontend Developer and Computer Science with Education student based in Kasese, Uganda.",
   openGraph: {
-    title: "Muhindo Gideon | Frontend Developer",
+    title: "Gideon Tross | Frontend Developer",
     description: "Building practical digital experiences through creativity, technology, and continuous learning.",
     type: "website",
     locale: "en_UG",
   },
-  twitter: { card: "summary_large_image", title: "Muhindo Gideon | Frontend Developer", description: "Frontend Developer based in Kasese, Uganda." },
+  twitter: { card: "summary_large_image", title: "Gideon Tross | Frontend Developer", description: "Frontend Developer based in Kasese, Uganda." },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

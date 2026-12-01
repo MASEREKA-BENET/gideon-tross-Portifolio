@@ -16,7 +16,7 @@ export function Hero() {
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot" /> Available to learn & collaborate <span className="eyebrow-divider">/</span> Kasese, Uganda</p>
           <p className="hero-greeting">HELLO, I’M</p>
-          <h1>Muhindo<br /><span>Gideon</span><i>.</i></h1>
+          <h1>Gideon<br /><span>Tross</span><i>.</i></h1>
           <p className="hero-role">Frontend Developer <span className="role-line" /></p>
           <p className="hero-intro">{profile.intro}</p>
           <ul className="hero-highlights" aria-label="Professional highlights">{profile.highlights.map((highlight) => <li key={highlight}><span aria-hidden="true">✳</span>{highlight}</li>)}</ul>
@@ -33,10 +33,10 @@ export function Hero() {
         </div>
         <Reveal className="hero-visual-wrap">
           <div className="hero-visual">
-            <div className="portrait-frame"><Image src={profile.photo} alt="Portrait of Muhindo Gideon" fill priority sizes="(max-width: 800px) 82vw, 42vw" className="portrait-image" /></div>
+            <div className="portrait-frame"><Image src={profile.photo} alt="Portrait of Gideon Tross" fill priority sizes="(max-width: 800px) 82vw, 42vw" className="portrait-image" /></div>
             <div className="portrait-wash" />
             <div className="portrait-caption"><span>01 — 05</span><strong>BUILT WITH INTENTION</strong></div>
-            <div className="portrait-stamp"><span>MG</span><Sparkles size={15} /></div>
+            <div className="portrait-stamp"><span>GT</span><Sparkles size={15} /></div>
             <div className="portrait-edge" />
           </div>
           <a className="scroll-hint" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
@@ -58,7 +58,7 @@ export function About() {
         <Reveal><SectionIntro label="A LITTLE ABOUT ME" number="01" title={<>Curious by nature.<br /><em>Developer by choice.</em></>} description="I’m building the skills to make technology practical, useful, and a little more human." /></Reveal>
         <Reveal className="about-copy" delay={100}>
           <div className="copy-rule" />
-          {profile.about.map((paragraph, index) => <p key={index}>{index === 0 ? <>{paragraph.split("Muhindo Gideon")[0]}<strong>Muhindo Gideon</strong>{paragraph.split("Muhindo Gideon")[1]}</> : paragraph}</p>)}
+          {profile.about.map((paragraph, index) => <p key={index}>{index === 0 ? <>{paragraph.split("Gideon Tross")[0]}<strong>Gideon Tross</strong>{paragraph.split("Gideon Tross")[1]}</> : paragraph}</p>)}
           <div className="education-card"><div className="education-icon"><GraduationCap size={20} /></div><div><span>EDUCATION</span><p>{profile.education}</p></div><ArrowUpRight size={17} className="education-arrow" /></div>
         </Reveal>
       </div>
