@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { profile } from "@/data/profile";
+
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined)
+  ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
-  title: "Gideon Tross | Frontend Developer",
-  description: "Portfolio of Gideon Tross, a Frontend Developer and Computer Science with Education student based in Kasese, Uganda.",
+  metadataBase: new URL(configuredSiteUrl),
+  title: `${profile.name} | ${profile.title}`,
+  description: profile.intro,
   openGraph: {
-    title: "Gideon Tross | Frontend Developer",
-    description: "Building practical digital experiences through creativity, technology, and continuous learning.",
+    title: `${profile.name} | ${profile.title}`,
+    description: profile.intro,
     type: "website",
     locale: "en_UG",
+    images: ["/opengraph-image"],
   },
-  twitter: { card: "summary_large_image", title: "Gideon Tross | Frontend Developer", description: "Frontend Developer based in Kasese, Uganda." },
+  twitter: { card: "summary_large_image", title: `${profile.name} | ${profile.title}`, description: profile.intro, images: ["/opengraph-image"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

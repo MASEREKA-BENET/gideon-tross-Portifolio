@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Code2, GraduationCap, MapPin, MoveUpRight, Sparkles } from "lucide-react";
 import { profile } from "@/data/profile";
+import { educationEntries } from "@/data/education";
 import { skillGroups } from "@/data/skills";
 import { services } from "@/data/services";
 import { projectPlaceholders, projects } from "@/data/projects";
@@ -9,6 +10,8 @@ import { certificates } from "@/data/certificates";
 import { Reveal } from "@/components/Reveal";
 import { CertificateGallery } from "@/components/CertificateGallery";
 import { ProjectCard } from "@/components/ProjectCard";
+import { TechnologyToolkit } from "@/components/TechnologyToolkit";
+import { PortfolioStats } from "@/components/PortfolioStats";
 
 export function Hero() {
   return (
@@ -60,7 +63,10 @@ export function About() {
         <Reveal className="about-copy" delay={100}>
           <div className="copy-rule" />
           {profile.about.map((paragraph, index) => <p key={index}>{index === 0 ? <>{paragraph.split("Gideon Tross")[0]}<strong>Gideon Tross</strong>{paragraph.split("Gideon Tross")[1]}</> : paragraph}</p>)}
-          <div className="education-card"><div className="education-icon"><GraduationCap size={20} /></div><div><span>EDUCATION</span><p>{profile.education}</p></div><ArrowUpRight size={17} className="education-arrow" /></div>
+          <div className="education-timeline-wrap">
+            <div className="education-timeline-heading"><GraduationCap size={19} /><span>EDUCATION & LEARNING JOURNEY</span></div>
+            <ol className="education-timeline">{educationEntries.map((entry) => <li key={entry.id}><span className="timeline-marker" aria-hidden="true" /><article><h3>{entry.qualification}</h3>{entry.institution && <p>{entry.institution}</p>}{entry.period && <span>{entry.period}</span>}{entry.details && <p>{entry.details}</p>}</article></li>)}</ol>
+          </div>
         </Reveal>
       </div>
       <div className="container about-facts">
@@ -69,6 +75,7 @@ export function About() {
         <div className="fact-item"><span>02</span><div><b>Based in</b><p><MapPin size={13} /> {profile.location}</p></div></div>
         <div className="fact-item"><span>03</span><div><b>Interested in</b><p>Frontend & useful software</p></div></div>
       </div>
+      <div className="container"><PortfolioStats /></div>
     </section>
   );
 }
@@ -80,6 +87,7 @@ export function Skills() {
         <Reveal><SectionIntro label="SKILLS" number="02" title={<>Tools I’m <em>building with.</em></>} description="Technologies and ways of working I’m developing through study and hands-on practice." /></Reveal>
         <div className="skill-grid">{skillGroups.map((group, index) => <Reveal key={group.number} delay={index * 70}><article className="skill-card"><div className="card-kicker">{group.number} <span>— TOOLKIT</span></div><h3>{group.title}</h3><div className="skill-list">{group.skills.map((skill) => <div className="skill-row" key={skill.name}><div className="skill-label"><span>{skill.name}</span><small>{skill.level}% <i>temporary</i></small></div><div className="skill-track"><span style={{ width: `${skill.level}%` }} /></div></div>)}</div></article></Reveal>)}</div>
         <p className="note-line">* Percentage values are temporary placeholders and are not verified proficiency ratings.</p>
+        <TechnologyToolkit />
       </div>
     </section>
   );

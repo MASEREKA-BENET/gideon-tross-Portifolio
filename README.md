@@ -27,6 +27,8 @@ The home page renders six project cards: confirmed projects and placeholders for
 
 The contact form API uses Resend from the server. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` after Gideon supplies the recipient address and service details. The form reports an unavailable state until all three values are configured. Do not expose these values to client code or commit `.env.local`.
 
+Set `NEXT_PUBLIC_SITE_URL` in `.env.local` after the final production domain is confirmed so generated social metadata uses its canonical URL. Until then, local development uses `http://localhost:3000` and Vercel deployments use Vercel's assigned deployment URL.
+
 ## Checks
 
 ```bash
