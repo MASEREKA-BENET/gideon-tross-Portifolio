@@ -4,10 +4,11 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Code2, GraduationCap, MapPin, Move
 import { profile } from "@/data/profile";
 import { skillGroups } from "@/data/skills";
 import { services } from "@/data/services";
-import { projectPlaceholders } from "@/data/projects";
+import { projectPlaceholders, projects } from "@/data/projects";
 import { certificates } from "@/data/certificates";
 import { Reveal } from "@/components/Reveal";
 import { CertificateGallery } from "@/components/CertificateGallery";
+import { ProjectCard } from "@/components/ProjectCard";
 
 export function Hero() {
   return (
@@ -101,9 +102,12 @@ export function Projects() {
     <section className="section-wrap section-projects" id="projects">
       <div className="container">
         <Reveal><SectionIntro label="SELECTED WORK" number="04" title={<>Ideas made <em>tangible.</em></>} description={profile.projectIntro} /></Reveal>
-        <div className="project-heading-line"><span>PROJECTS</span><span>06 SPACES RESERVED <i>—</i> A WORK IN PROGRESS</span></div>
-        <div className="project-grid">{projectPlaceholders.map((item) => <Reveal key={item}><article className="project-card project-placeholder" aria-label={`Project placeholder ${item}`}><div className="project-card-top"><span>0{item}</span><span>PROJECT DETAILS</span></div><div className="project-empty-art"><Code2 size={25} strokeWidth={1.25} /><span>SPACE FOR FUTURE WORK</span></div><div className="project-card-bottom"><h3>Project details coming soon</h3><span>↗</span></div></article></Reveal>)}</div>
-        <p className="note-line">Project placeholders will be replaced when confirmed project information is available.</p>
+        <div className="project-heading-line"><span>PROJECTS</span><span>{String(projects.length).padStart(2, "0")} CONFIRMED <i>—</i> {String(projectPlaceholders.length).padStart(2, "0")} SPACES RESERVED</span></div>
+        <div className="project-grid">
+          {projects.map((project) => <Reveal key={project.slug}><ProjectCard project={project} /></Reveal>)}
+          {projectPlaceholders.map((item) => <Reveal key={`placeholder-${item}`}><article className="project-card project-placeholder" aria-label={`Project placeholder ${item}`}><div className="project-card-top"><span>{String(projects.length + item).padStart(2, "0")}</span><span>PROJECT DETAILS</span></div><div className="project-empty-art"><Code2 size={25} strokeWidth={1.25} /><span>SPACE FOR FUTURE WORK</span></div><div className="project-card-bottom"><h3>Project details coming soon</h3><span>↗</span></div></article></Reveal>)}
+        </div>
+        <p className="note-line">Confirmed project information is shown alongside placeholders for future work.</p>
       </div>
     </section>
   );

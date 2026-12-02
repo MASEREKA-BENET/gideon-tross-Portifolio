@@ -16,11 +16,12 @@ Open [http://localhost:3000](http://localhost:3000).
 - Profile and navigation: `src/data/profile.ts`
 - Skill categories and temporary percentages: `src/data/skills.ts`
 - Services: `src/data/services.ts`
-- Projects: `src/data/projects.ts` (empty until confirmed project details are supplied)
+- Projects: `src/data/projects.ts`
 - Certificates: `src/data/certificates.ts` (empty until confirmed certificates are supplied)
 - Portrait: `public/images/gideon-portrait.jpeg`
+- African Ark system screenshot: `public/images/african-ark-management-system.png`
 
-The home page currently renders exactly six project placeholders. Project detail pages are generated only for confirmed project records added to `src/data/projects.ts`.
+The home page renders six project cards: confirmed projects and placeholders for future work. Project detail pages are generated only for confirmed project records added to `src/data/projects.ts`.
 
 ## Contact email delivery
 
